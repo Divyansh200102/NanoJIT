@@ -9,7 +9,7 @@ By compiling the C++ engine to WebAssembly, this project allows users to write, 
 
 ## 🚀 Live Demo
 
-**[Try the Online Compiler Here](https://www.google.com/search?q=https://yourusername.github.io/NanoJIT)**
+**[Try the Online Compiler Here](https://divyansh200102.github.io/NanoJIT/)**
 
 ## ⚡ Key Features
 
