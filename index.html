@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NanoJIT: C++ Compiler VM</title>
+    <style>
+        body { background: #1e1e1e; color: #d4d4d4; font-family: 'Consolas', monospace; padding: 20px; display: flex; flex-direction: column; align-items: center; }
+        h1 { color: #569cd6; }
+        .container { display: flex; gap: 20px; width: 100%; max-width: 1000px; height: 500px; }
+        .box { flex: 1; display: flex; flex-direction: column; }
+        textarea, pre { 
+            background: #252526; color: #d4d4d4; border: 1px solid #3e3e42; 
+            padding: 10px; font-size: 14px; flex-grow: 1; resize: none;
+            font-family: 'Consolas', monospace;
+        }
+        label { margin-bottom: 5px; font-weight: bold; color: #9cdcfe; }
+        button { 
+            background: #0e639c; color: white; border: none; padding: 10px 20px; 
+            font-size: 16px; cursor: pointer; margin-top: 10px; 
+        }
+        button:hover { background: #1177bb; }
+        .output-area { border-left: 3px solid #4ec9b0; }
+        .bytecode-area { border-left: 3px solid #c586c0; color: #c586c0; }
+    </style>
+</head>
+<body>
+    <h1>NanoJIT: In-Browser C++ Virtual Machine</h1>
+    <p>Compiles text to Bytecode (IR) and executes it in a custom C++ Stack VM.</p>
+
+    <div class="container">
+        <div class="box">
+            <label>Source Code (NanoLang)</label>
+            <textarea id="source" spellcheck="false">
+PUSH 10
+SET x
+PUSH 5
+SET y
+GET x
+GET y
+ADD
+PRINT
+PUSH 2
+MUL
+PRINT
+            </textarea>
+            <button onclick="runCode()">Compile & Run (JIT)</button>
+        </div>
+
+        <div class="box">
+            <label>Bytecode (Intermediate Representation)</label>
+            <pre id="bytecode" class="bytecode-area">Waiting for compilation...</pre>
+            
+            <label style="margin-top: 10px;">Execution Output</label>
+            <pre id="output" class="output-area">...</pre>
+        </div>
+    </div>
+
+    <script src="nanojit.js"></script>
+    <script>
+        function runCode() {
+            const source = document.getElementById('source').value;
+            
+            const output = Module.ccall('compileAndRun', 'string', ['string'], [source]);
+            document.getElementById('output').innerText = output;
+
+            const bytecode = Module.ccall('getBytecode', 'string', ['string'], [source]);
+            document.getElementById('bytecode').innerText = bytecode;
+        }
+    </script>
+</body>
+</html>
